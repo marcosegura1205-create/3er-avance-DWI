@@ -1,0 +1,58 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Citas</h1>
+    <a routerLink="/citas/nueva" class="btn-primary">Nueva Cita</a>
+  </div>
+
+  @if (error) {
+    <div class="error-message">{{ error }}</div>
+  }
+
+  @if (loading) {
+    <div class="loading">Cargando citas...</div>
+  }
+
+  @if (!loading && citas.length === 0) {
+    <div class="empty-state">No hay citas registradas</div>
+  }
+
+  @if (!loading && citas.length > 0) {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cita of citas; track cita.id) {
+            <tr>
+              <td>{{ cita.id }}</td>
+              <td>{{ cita.fecha }}</td>
+              <td>{{ cita.hora }}</td>
+              <td>{{ cita.paciente?.nombre }} {{ cita.paciente?.apellido }}</td>
+              <td>Dr. {{ cita.medico?.nombre }} {{ cita.medico?.apellido }}</td>
+              <td>
+                <span [class]="getEstadoClass(cita.estado)">
+                  {{ cita.estado }}
+                </span>
+              </td>
+              <td class="actions">
+                @if (cita.estado === 'PENDIENTE' || cita.estado === 'CONFIRMADA') {
+                  <button (click)="cancelar(cita.id)" class="btn-cancel">Cancelar</button>
+                }
+                <button (click)="eliminar(cita.id)" class="btn-delete">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
